@@ -1,0 +1,1 @@
+{"build": {"builder": "NIXPACKS"}, "deploy": {"startCommand": "gunicorn -w 4 -b 0.0.0.0:$PORT app:app --timeout 300", "healthcheckPath": "/api/health", "restartPolicyType": "ON_FAILURE", "restartPolicyMaxRetries": 10}}

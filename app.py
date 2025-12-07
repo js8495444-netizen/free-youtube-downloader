@@ -16,7 +16,7 @@ from datetime import datetime, timedelta
 app = Flask(__name__)
 # Allow Netlify frontend in production
 if os.environ.get('FLASK_ENV') == 'production':
-    CORS(app, origins=["https://nmc-free-youtube-video-downloader.netlify.app"])
+    CORS(app, origins=["https://nmc-free-youtube-video-downloader.netlify.app", "https://your-replit-app.replit.app"])
 else:
     CORS(app)  # Development ke liye sab allow
 
@@ -556,7 +556,7 @@ def health_check():
     })
 
 if __name__ == "__main__":
-    # Production ke liye Gunicorn use karo:
-    # gunicorn -w 4 -b 0.0.0.0:5000 app:app --timeout 300
+    # Production ke liye Replit use karo:
+    # Replit automatically sets PORT and handles web serving
     # Development server (single-threaded, not for production)
     app.run(host="0.0.0.0", port=int(os.environ.get('PORT', 5000)), debug=False, threaded=True)
